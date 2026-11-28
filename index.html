@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6B1D2F" />
+  <title>Vimal &amp; Anjali — Engagement Invitation | 31 Jan 2027</title>
+  <meta
+    name="description"
+    content="You are warmly invited to the Engagement Ceremony of Vimal Sharma &amp; Anjali Sharma on Sunday, 31st January 2027 (11:00 AM – 5:00 PM) at Anand Kimaya Grand, Greater Noida."
+  />
+
+  <!-- Open Graph / WhatsApp Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Vimal Sharma &amp; Anjali Sharma — Engagement Invitation" />
+  <meta
+    property="og:description"
+    content="Sunday, 31st January 2027 • 11:00 AM – 5:00 PM (Lunch at 1:00 PM) • Anand Kimaya Grand, Greater Noida, UP"
+  />
+  <meta property="og:image" content="assets/couple.jpg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Particle Canvas for Gold Dust / Celebration Confetti -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Interactive Tap-to-Open Envelope / Seal Overlay -->
+  <div id="cover-gate" class="cover-gate" role="dialog" aria-modal="true" aria-label="Engagement Invitation Cover">
+    <div class="cover-inner">
+      <div class="cover-ornament" aria-hidden="true">
+        <svg viewBox="0 0 120 40" class="lotus-svg">
+          <path d="M60 4 C66 15, 72 22, 60 34 C48 22, 54 15, 60 4 Z" fill="currentColor" opacity="0.9"/>
+          <path d="M60 32 C46 28, 34 20, 32 10 C44 14, 52 22, 60 32 Z" fill="currentColor" opacity="0.65"/>
+          <path d="M60 32 C74 28, 86 20, 88 10 C76 14, 68 22, 60 32 Z" fill="currentColor" opacity="0.65"/>
+          <path d="M60 34 C40 34, 22 28, 12 20 C26 22, 42 26, 60 34 Z" fill="currentColor" opacity="0.4"/>
+          <path d="M60 34 C80 34, 98 28, 108 20 C94 22, 78 26, 60 34 Z" fill="currentColor" opacity="0.4"/>
+        </svg>
+      </div>
+
+      <p class="cover-kicker">Shubh Sagai • Engagement Invite</p>
+      <h1 class="cover-names">
+        <span data-bind="partnerOne">Vimal Sharma</span>
+        <span class="amp">&amp;</span>
+        <span data-bind="partnerTwo">Anjali Sharma</span>
+      </h1>
+      <p class="cover-date" data-bind="dateDisplay">Sunday, 31st January 2027</p>
+
+      <button id="open-invite-btn" class="wax-seal-btn" type="button" aria-label="Tap seal to open invitation">
+        <span class="seal-ring seal-ring-outer" aria-hidden="true"></span>
+        <span class="seal-core">
+          <span class="seal-monogram" data-bind="monogram">V &amp; A</span>
+          <span class="seal-tap">TAP TO OPEN</span>
+        </span>
+      </button>
+
+      <p class="cover-hint">Tap the golden seal to reveal your invitation</p>
+    </div>
+  </div>
+
+  <!-- Main Mobile-First Card Shell -->
+  <div class="app-frame">
+    <!-- Top Utility Bar -->
+    <header class="top-bar">
+      <button id="hashtag-btn" class="pill-chip" type="button" title="Copy wedding hashtag">
+        <span data-bind="hashtag">#VimalAnjali</span>
+      </button>
+      <div class="top-actions">
+        <button id="sound-toggle-btn" class="icon-btn" type="button" aria-pressed="false" aria-label="Toggle ambient music">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+          <span id="sound-label">Music Off</span>
+        </button>
+        <button id="share-btn" class="icon-btn" type="button" aria-label="Share invitation">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+          <span>Share</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="card-stack">
+      <!-- SECTION 1: HERO INVITATION -->
+      <section id="section-invite" class="invite-card hero-card reveal-on-scroll">
+        <!-- Decorative Arch Border -->
+        <div class="arch-border" aria-hidden="true">
+          <svg viewBox="0 0 360 56" preserveAspectRatio="none" class="arch-svg">
+            <path d="M10 54 C10 22, 95 8, 180 6 C265 8, 350 22, 350 54" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.65"/>
+            <path d="M24 54 C24 28, 102 16, 180 14 C258 16, 336 28, 336 54" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.5"/>
+          </svg>
+        </div>
+
+        <div class="rings-crest" aria-hidden="true">
+          <svg viewBox="0 0 84 44" class="rings-svg">
+            <circle cx="32" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="52" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M42 6 L45.5 11 L42 15 L38.5 11 Z" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <p class="hosts-line" data-bind="hostsLine">Together with their families</p>
+
+        <h2 class="couple-heading">
+          <span class="partner-name" data-bind="partnerOne">Vimal Sharma</span>
+          <span class="couple-amp">&amp;</span>
+          <span class="partner-name" data-bind="partnerTwo">Anjali Sharma</span>
+        </h2>
+
+        <div class="event-ribbon">
+          <span class="ribbon-line"></span>
+          <span class="ribbon-text" data-bind="eventTitle">Engagement Ceremony</span>
+          <span class="ribbon-line"></span>
+        </div>
+
+        <!-- Couple Portrait in Royal Arch Frame -->
+        <figure class="couple-portrait-wrap">
+          <button
+            id="portrait-open-btn"
+            class="couple-portrait-frame"
+            type="button"
+            aria-label="View full engagement portrait of Vimal and Anjali"
+          >
+            <img
+              id="couple-photo-img"
+              class="couple-portrait-img"
+              src="assets/couple.jpg"
+              alt="Vimal Sharma and Anjali Sharma"
+              loading="eager"
+            />
+          </button>
+          <div class="portrait-actions">
+            <button id="send-love-btn" class="portrait-pill" type="button">
+              <span aria-hidden="true">♥</span> Send Blessings
+            </button>
+          </div>
+        </figure>
+
+        <p class="hero-subtitle" data-bind="subtitle">
+          Joyfully invite you to celebrate the beginning of their forever
+        </p>
+
+        <!-- Key Date / Time / Venue Pill Summary -->
+        <div class="quick-facts">
+          <div class="fact-item">
+            <span class="fact-label">Date</span>
+            <strong class="fact-value" data-bind="dateDisplay">Sunday, 31st January 2027</strong>
+          </div>
+          <div class="fact-divider" aria-hidden="true"></div>
+          <div class="fact-item">
+            <span class="fact-label">Timings</span>
+            <strong class="fact-value" data-bind="timeRangeDisplay">11:00 AM – 5:00 PM IST</strong>
+          </div>
+          <div class="fact-divider" aria-hidden="true"></div>
+          <div class="fact-item">
+            <span class="fact-label">Venue</span>
+            <strong class="fact-value" data-bind="venueAddress">Anand Kimaya Grand, Greater Noida, Uttar Pradesh</strong>
+          </div>
+        </div>
+
+        <!-- Live Countdown -->
+        <div class="countdown-box" aria-label="Countdown to engagement ceremony">
+          <p class="countdown-title" id="countdown-heading">Counting Down to the Celebration</p>
+          <div class="countdown-grid">
+            <div class="cd-cell">
+              <span class="cd-num" id="cd-days">--</span>
+              <span class="cd-unit">Days</span>
+            </div>
+            <div class="cd-cell">
+              <span class="cd-num" id="cd-hours">--</span>
+              <span class="cd-unit">Hours</span>
+            </div>
+            <div class="cd-cell">
+              <span class="cd-num" id="cd-mins">--</span>
+              <span class="cd-unit">Mins</span>
+            </div>
+            <div class="cd-cell">
+              <span class="cd-num" id="cd-secs">--</span>
+              <span class="cd-unit">Secs</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="hero-cta-row">
+          <a href="#section-venue" class="btn btn-primary">View Location</a>
+          <button id="add-calendar-btn" class="btn btn-outline" type="button">Add to Calendar</button>
+        </div>
+      </section>
+
+      <!-- SECTION 2: INTERACTIVE SCHEDULE & DRESS CODE -->
+      <section id="section-schedule" class="invite-card reveal-on-scroll">
+        <div class="section-header">
+          <span class="section-eyebrow">Celebration Flow</span>
+          <h3 class="section-title">Day Itinerary</h3>
+          <p class="section-sub">Sunday, 31st January 2027 • 11:00 AM to 5:00 PM</p>
+        </div>
+
+        <div id="timeline-list" class="timeline-list">
+          <!-- Populated dynamically from INVITE_CONFIG.schedule -->
+        </div>
+      </section>
+
+      <!-- SECTION 3: VENUE & MAPS -->
+      <section id="section-venue" class="invite-card reveal-on-scroll">
+        <div class="section-header">
+          <span class="section-eyebrow">Location &amp; Directions</span>
+          <h3 class="section-title" data-bind="venueName">Anand Kimaya Grand</h3>
+          <p class="section-sub" data-bind="venueCity">Greater Noida, Uttar Pradesh</p>
+        </div>
+
+        <div class="venue-card-visual">
+          <div class="venue-pin-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="pin-svg">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <p class="venue-full-address" data-bind="venueAddress">
+            Anand Kimaya Grand, Greater Noida, Uttar Pradesh
+          </p>
+          <p class="venue-lunch-note">
+            Celebration from <strong>11:00 AM – 5:00 PM</strong> • Festive Lunch served at <strong>1:00 PM</strong>
+          </p>
+
+          <div class="venue-actions">
+            <a
+              id="maps-link"
+              href="https://maps.app.goo.gl/fZuj4eYmBbroQ38v7"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-full"
+            >
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+              </svg>
+              Open in Google Maps
+            </a>
+
+            <div class="venue-secondary-row">
+              <button id="copy-address-btn" class="btn btn-outline" type="button">Copy Address</button>
+              <a id="gcal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                Google Calendar
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="card-footer">
+        <p class="footer-monogram" data-bind="monogram">V &amp; A</p>
+        <p class="footer-text">
+          With love, <span data-bind="partnerOne">Vimal Sharma</span> &amp; <span data-bind="partnerTwo">Anjali Sharma</span>
+        </p>
+        <p class="footer-sub" data-bind="dateDisplay">Sunday, 31st January 2027</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Portrait Lightbox Modal -->
+  <div id="photo-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Couple portrait" hidden>
+    <button id="lightbox-close-btn" class="lightbox-close" type="button" aria-label="Close photo">✕</button>
+    <div class="lightbox-frame">
+      <img id="lightbox-img" src="assets/couple.jpg" alt="Vimal Sharma and Anjali Sharma" />
+      <p class="lightbox-caption">
+        <span data-bind="partnerOne">Vimal Sharma</span> &amp; <span data-bind="partnerTwo">Anjali Sharma</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Sticky Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Quick sections">
+    <a href="#section-invite" class="nav-pill active" data-nav="section-invite">Invite</a>
+    <a href="#section-schedule" class="nav-pill" data-nav="section-schedule">Schedule</a>
+    <a href="#section-venue" class="nav-pill" data-nav="section-venue">Location</a>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
