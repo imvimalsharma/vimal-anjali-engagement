@@ -11,13 +11,13 @@ A mobile-first, interactive Engagement Ceremony invitation built with vanilla HT
 
 ## Customize in `config.js`
 Open `config.js` to adjust any text or photo without touching HTML/CSS:
-- `couplePhoto`: Path to the couple portrait (`assets/couple.jpg`).
+- `couplePhoto`: Path to the couple portrait (`couple.jpg`).
 - `hostsLine`: Update to include parents' / families' names if desired.
 - `schedule`: Edit timings or descriptions in the day itinerary.
 
 ## Deploy to GitHub Pages
 1. Create a new repository on GitHub (e.g., `vimal-anjali-engagement`).
-2. Push this folder's contents (including `assets/couple.jpg`) to the `main` branch:
+2. Push this folder's contents (including `couple.jpg`) to the `main` branch:
    ```bash
    git init
    git add .

@@ -15,7 +15,7 @@ window.INVITE_CONFIG = {
   hashtag: "#VimalAnjali",
 
   // Couple Portrait (relative path for GitHub Pages)
-  couplePhoto: "assets/couple.jpg",
+  couplePhoto: "couple.jpg",
   couplePhotoAlt: "Vimal Sharma and Anjali Sharma",
 
   // Date & Time (IST +05:30)

@@ -398,6 +398,9 @@ body.cover-locked {
 
 .couple-portrait-frame {
   position: relative;
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
   width: 100%;
   padding: 7px;
   border: 1.5px solid var(--gold);
@@ -414,7 +417,8 @@ body.cover-locked {
 
 .couple-portrait-img {
   width: 100%;
-  aspect-ratio: 1 / 0.96;
+  height: auto;
+  aspect-ratio: 25 / 24;
   object-fit: cover;
   object-position: center 15%;
   border-radius: 132px 132px 16px 16px;
