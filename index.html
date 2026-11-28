@@ -27,7 +27,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <!-- Particle Canvas for Gold Dust / Celebration Confetti -->
@@ -116,11 +116,21 @@
 
         <p class="hosts-line" data-bind="hostsLine">Together with their families</p>
 
-        <h2 class="couple-heading">
-          <span class="partner-name" data-bind="partnerOne">Vimal Sharma</span>
+        <div class="couple-heading">
+          <h2 class="partner-name" data-bind="partnerOne">Vimal Sharma</h2>
+          <p class="parents-line">
+            <span class="parents-prefix">Son of</span>
+            <strong class="parents-names" data-bind="vimalParents">Mr. Dwarika Prasad Sharma &amp; Mrs. Hemlata Sharma</strong>
+          </p>
+
           <span class="couple-amp">&amp;</span>
-          <span class="partner-name" data-bind="partnerTwo">Anjali Sharma</span>
-        </h2>
+
+          <h2 class="partner-name" data-bind="partnerTwo">Anjali Sharma</h2>
+          <p class="parents-line">
+            <span class="parents-prefix">Daughter of</span>
+            <strong class="parents-names" data-bind="anjaliParents">Mr. Arvind Kumar Sharma &amp; Mrs. Mamta Sharma</strong>
+          </p>
+        </div>
 
         <div class="event-ribbon">
           <span class="ribbon-line"></span>
@@ -294,7 +304,11 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="config.js"></script>
-  <script src="script.js"></script>
+  <!-- YouTube Background Music Player (1x1 off-screen, controlled via Music toggle) -->
+  <div id="yt-music-player" class="yt-hidden-player" aria-hidden="true"></div>
+
+  <script src="config.js?v=5"></script>
+  <script src="script.js?v=5"></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>

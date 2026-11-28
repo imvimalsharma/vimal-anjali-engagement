@@ -355,11 +355,44 @@ body.cover-locked {
   gap: 2px;
 }
 
+.partner-name {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
 .couple-amp {
   font-style: italic;
   font-weight: 500;
   font-size: 1.45rem;
   color: var(--gold);
+  margin: 2px 0;
+}
+
+.parents-line {
+  margin: 4px auto 4px;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.parents-prefix {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--gold);
+}
+
+.parents-names {
+  font-weight: 600;
+  color: var(--ink-primary);
+  letter-spacing: 0.01em;
 }
 
 .event-ribbon {
@@ -903,6 +936,18 @@ body.cover-locked {
 .reveal-on-scroll.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Hidden YouTube Music Player */
+.yt-hidden-player {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  bottom: 0;
+  right: 0;
+  opacity: 0.01;
+  pointer-events: none;
+  overflow: hidden;
 }
 
 /* Desktop polish */

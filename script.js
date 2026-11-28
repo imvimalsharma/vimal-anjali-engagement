@@ -138,11 +138,83 @@
   }
 
   // ------------------------------------------------------------------------
-  // 4. Gentle Web Audio Chime Synth (Zero External MP3 Dependencies)
+  // 4. YouTube Background Song + Web Audio Chime Fallback
   // ------------------------------------------------------------------------
   let audioCtx = null;
   let musicPlaying = false;
   let melodyTimer = null;
+  let ytPlayer = null;
+  let ytReady = false;
+  let pendingPlay = true;
+
+  function setSoundUi(isOn) {
+    const btn = document.getElementById("sound-toggle-btn");
+    const label = document.getElementById("sound-label");
+    if (btn) btn.setAttribute("aria-pressed", String(isOn));
+    if (label) label.textContent = isOn ? "Music On" : "Music Off";
+  }
+
+  function createYouTubePlayer() {
+    if (ytPlayer || !cfg.youtubeVideoId || !window.YT || !window.YT.Player) return;
+    ytPlayer = new window.YT.Player("yt-music-player", {
+      height: "1",
+      width: "1",
+      videoId: cfg.youtubeVideoId,
+      playerVars: {
+        autoplay: 1,
+        controls: 0,
+        loop: 1,
+        playlist: cfg.youtubeVideoId,
+        playsinline: 1,
+        rel: 0
+      },
+      events: {
+        onReady: () => {
+          ytReady = true;
+          startYouTubeMusic(false);
+        },
+        onStateChange: (e) => {
+          if (e.data === window.YT.PlayerState.PLAYING) {
+            musicPlaying = true;
+            setSoundUi(true);
+          } else if (e.data === window.YT.PlayerState.PAUSED) {
+            musicPlaying = false;
+            setSoundUi(false);
+          }
+        }
+      }
+    });
+  }
+
+  window.onYouTubeIframeAPIReady = createYouTubePlayer;
+
+  // Unmute & play on the very first user tap anywhere if browser blocked autoplay
+  function unlockMusicOnFirstGesture() {
+    if (pendingPlay && ytReady && ytPlayer) {
+      startYouTubeMusic(false);
+    }
+  }
+  document.addEventListener("pointerdown", unlockMusicOnFirstGesture, { once: true, passive: true });
+
+  function startYouTubeMusic(showNotice = true) {
+    if (cfg.youtubeVideoId && ytReady && ytPlayer && typeof ytPlayer.playVideo === "function") {
+      try {
+        ytPlayer.unMute();
+        ytPlayer.setVolume(70);
+        ytPlayer.playVideo();
+        musicPlaying = true;
+        setSoundUi(true);
+        if (showNotice) showToast("Playing engagement song");
+        return true;
+      } catch {
+        return false;
+      }
+    }
+    if (cfg.youtubeVideoId) {
+      pendingPlay = true;
+    }
+    return false;
+  }
 
   function ensureAudioCtx() {
     if (!audioCtx) {
@@ -182,34 +254,44 @@
   }
 
   function toggleAmbientMusic() {
-    const btn = document.getElementById("sound-toggle-btn");
-    const label = document.getElementById("sound-label");
-    if (!btn || !label) return;
+    if (ytReady && ytPlayer && typeof ytPlayer.playVideo === "function") {
+      if (musicPlaying) {
+        ytPlayer.pauseVideo();
+        musicPlaying = false;
+        setSoundUi(false);
+        showToast("Music paused");
+      } else {
+        startYouTubeMusic(true);
+      }
+      return;
+    }
 
     if (musicPlaying) {
       musicPlaying = false;
       clearInterval(melodyTimer);
-      btn.setAttribute("aria-pressed", "false");
-      label.textContent = "Music Off";
-      showToast("Ambient chimes paused");
+      setSoundUi(false);
+      showToast("Music paused");
       return;
+    }
+
+    if (cfg.youtubeVideoId) {
+      createYouTubePlayer();
+      pendingPlay = true;
     }
 
     ensureAudioCtx();
     musicPlaying = true;
-    btn.setAttribute("aria-pressed", "true");
-    label.textContent = "Music On";
-    // Pentatonic gentle wedding chime loop (Sa Re Ga Pa Dha)
+    setSoundUi(true);
     const scale = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25];
     let step = 0;
     playNote(scale[0], 1.8, 0.028);
     melodyTimer = setInterval(() => {
-      if (!musicPlaying) return;
+      if (!musicPlaying || (ytReady && ytPlayer)) return;
       const freq = scale[(step * 2 + (step % 3)) % scale.length];
       playNote(freq, 2.0, 0.025);
       step++;
     }, 1150);
-    showToast("Playing soft celebratory chimes");
+    showToast(cfg.youtubeVideoId ? "Starting music..." : "Playing soft celebratory chimes");
   }
 
   // ------------------------------------------------------------------------
@@ -225,7 +307,9 @@
     openBtn.addEventListener("click", () => {
       gate.classList.add("is-opening");
       document.body.classList.remove("cover-locked");
-      playUnlockChime();
+      if (!startYouTubeMusic(false)) {
+        playUnlockChime();
+      }
       launchConfettiBurst(55);
       setTimeout(() => {
         gate.hidden = true;
@@ -464,6 +548,7 @@
     renderSchedule();
     initPortraitInteractions();
     initScrollBehaviors();
+    createYouTubePlayer();
 
     document.getElementById("add-calendar-btn")?.addEventListener("click", downloadIcsFile);
     document.getElementById("copy-address-btn")?.addEventListener("click", () => {

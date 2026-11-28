@@ -7,7 +7,9 @@
 window.INVITE_CONFIG = {
   // Couple & Host Details
   partnerOne: "Vimal Sharma",
+  vimalParents: "Mr. Dwarika Prasad Sharma & Mrs. Hemlata Sharma",
   partnerTwo: "Anjali Sharma",
+  anjaliParents: "Mr. Arvind Kumar Sharma & Mrs. Mamta Sharma",
   monogram: "V & A",
   hostsLine: "Together with their families",
   eventTitle: "Engagement Ceremony",
@@ -17,6 +19,9 @@ window.INVITE_CONFIG = {
   // Couple Portrait (relative path for GitHub Pages)
   couplePhoto: "couple.jpg",
   couplePhotoAlt: "Vimal Sharma and Anjali Sharma",
+
+  // Background Music (YouTube Video ID, e.g. "bfam02NlPBQ")
+  youtubeVideoId: "bfam02NlPBQ",
 
   // Date & Time (IST +05:30)
   dateDisplay: "Sunday, 31st January 2027",
