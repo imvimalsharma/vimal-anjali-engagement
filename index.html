@@ -23,11 +23,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <!-- Particle Canvas for Gold Dust / Celebration Confetti -->
@@ -46,23 +46,27 @@
         </svg>
       </div>
 
-      <p class="cover-kicker">Shubh Sagai • Engagement Invite</p>
+      <button id="cover-lang-btn" class="cover-lang-btn" type="button" aria-label="Switch language">
+        <span data-i18n="langToggleLabel">हिंदी</span>
+      </button>
+
+      <p class="cover-kicker" data-i18n="coverKicker">Shubh Sagai • Engagement Invite</p>
       <h1 class="cover-names">
-        <span data-bind="partnerOne">Vimal Sharma</span>
+        <span data-i18n="partnerOne">Vimal Sharma</span>
         <span class="amp">&amp;</span>
-        <span data-bind="partnerTwo">Anjali Sharma</span>
+        <span data-i18n="partnerTwo">Anjali Sharma</span>
       </h1>
-      <p class="cover-date" data-bind="dateDisplay">Sunday, 31st January 2027</p>
+      <p class="cover-date" data-i18n="dateDisplay">Sunday, 31st January 2027</p>
 
       <button id="open-invite-btn" class="wax-seal-btn" type="button" aria-label="Tap seal to open invitation">
         <span class="seal-ring seal-ring-outer" aria-hidden="true"></span>
         <span class="seal-core">
           <span class="seal-monogram" data-bind="monogram">V &amp; A</span>
-          <span class="seal-tap">TAP TO OPEN</span>
+          <span class="seal-tap" data-i18n="sealTap">TAP TO OPEN</span>
         </span>
       </button>
 
-      <p class="cover-hint">Tap the golden seal to reveal your invitation</p>
+      <p class="cover-hint" data-i18n="coverHint">Tap the golden seal to reveal your invitation</p>
     </div>
   </div>
 
@@ -74,6 +78,9 @@
         <span data-bind="hashtag">#VimalAnjali</span>
       </button>
       <div class="top-actions">
+        <button id="lang-toggle-btn" class="icon-btn" type="button" aria-label="Switch language">
+          <span data-i18n="langToggleLabel">हिंदी</span>
+        </button>
         <button id="sound-toggle-btn" class="icon-btn" type="button" aria-pressed="false" aria-label="Toggle ambient music">
           <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 18V5l12-2v13"/>
@@ -90,7 +97,7 @@
             <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
             <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
           </svg>
-          <span>Share</span>
+          <span data-i18n="shareBtn">Share</span>
         </button>
       </div>
     </header>
@@ -114,27 +121,27 @@
           </svg>
         </div>
 
-        <p class="hosts-line" data-bind="hostsLine">Together with their families</p>
+        <p class="hosts-line" data-i18n="hostsLine">Together with their families</p>
 
         <div class="couple-heading">
-          <h2 class="partner-name" data-bind="partnerOne">Vimal Sharma</h2>
+          <h2 class="partner-name" data-i18n="partnerOne">Vimal Sharma</h2>
           <p class="parents-line">
-            <span class="parents-prefix">Son of</span>
-            <strong class="parents-names" data-bind="vimalParents">Mr. Dwarika Prasad Sharma &amp; Mrs. Hemlata Sharma</strong>
+            <span class="parents-prefix" data-i18n="vimalParentsPrefix">Son of</span>
+            <strong class="parents-names" data-i18n="vimalParents">Mr. Dwarika Prasad Sharma &amp; Mrs. Hemlata Sharma</strong>
           </p>
 
           <span class="couple-amp">&amp;</span>
 
-          <h2 class="partner-name" data-bind="partnerTwo">Anjali Sharma</h2>
+          <h2 class="partner-name" data-i18n="partnerTwo">Anjali Sharma</h2>
           <p class="parents-line">
-            <span class="parents-prefix">Daughter of</span>
-            <strong class="parents-names" data-bind="anjaliParents">Mr. Arvind Kumar Sharma &amp; Mrs. Mamta Sharma</strong>
+            <span class="parents-prefix" data-i18n="anjaliParentsPrefix">Daughter of</span>
+            <strong class="parents-names" data-i18n="anjaliParents">Mr. Arvind Kumar Sharma &amp; Mrs. Mamta Sharma</strong>
           </p>
         </div>
 
         <div class="event-ribbon">
           <span class="ribbon-line"></span>
-          <span class="ribbon-text" data-bind="eventTitle">Engagement Ceremony</span>
+          <span class="ribbon-text" data-i18n="eventTitle">Engagement Ceremony</span>
           <span class="ribbon-line"></span>
         </div>
 
@@ -156,69 +163,69 @@
           </button>
           <div class="portrait-actions">
             <button id="send-love-btn" class="portrait-pill" type="button">
-              <span aria-hidden="true">♥</span> Send Blessings
+              <span aria-hidden="true">♥</span> <span data-i18n="sendBlessings">Send Blessings</span>
             </button>
           </div>
         </figure>
 
-        <p class="hero-subtitle" data-bind="subtitle">
+        <p class="hero-subtitle" data-i18n="subtitle">
           Joyfully invite you to celebrate the beginning of their forever
         </p>
 
         <!-- Key Date / Time / Venue Pill Summary -->
         <div class="quick-facts">
           <div class="fact-item">
-            <span class="fact-label">Date</span>
-            <strong class="fact-value" data-bind="dateDisplay">Sunday, 31st January 2027</strong>
+            <span class="fact-label" data-i18n="dateLabel">Date</span>
+            <strong class="fact-value" data-i18n="dateDisplay">Sunday, 31st January 2027</strong>
           </div>
           <div class="fact-divider" aria-hidden="true"></div>
           <div class="fact-item">
-            <span class="fact-label">Timings</span>
-            <strong class="fact-value" data-bind="timeRangeDisplay">11:00 AM – 5:00 PM IST</strong>
+            <span class="fact-label" data-i18n="timeLabel">Timings</span>
+            <strong class="fact-value" data-i18n="timeRangeDisplay">11:00 AM – 5:00 PM IST</strong>
           </div>
           <div class="fact-divider" aria-hidden="true"></div>
           <div class="fact-item">
-            <span class="fact-label">Venue</span>
-            <strong class="fact-value" data-bind="venueAddress">Anand Kimaya Grand, Greater Noida, Uttar Pradesh</strong>
+            <span class="fact-label" data-i18n="venueLabel">Venue</span>
+            <strong class="fact-value" data-i18n="venueAddress">Anand Kimaya Grand, Greater Noida, Uttar Pradesh</strong>
           </div>
         </div>
 
         <!-- Live Countdown -->
         <div class="countdown-box" aria-label="Countdown to engagement ceremony">
-          <p class="countdown-title" id="countdown-heading">Counting Down to the Celebration</p>
+          <p class="countdown-title" id="countdown-heading" data-i18n="countdownHeading">Counting Down to the Celebration</p>
           <div class="countdown-grid">
             <div class="cd-cell">
               <span class="cd-num" id="cd-days">--</span>
-              <span class="cd-unit">Days</span>
+              <span class="cd-unit" data-i18n="unitDays">Days</span>
             </div>
             <div class="cd-cell">
               <span class="cd-num" id="cd-hours">--</span>
-              <span class="cd-unit">Hours</span>
+              <span class="cd-unit" data-i18n="unitHours">Hours</span>
             </div>
             <div class="cd-cell">
               <span class="cd-num" id="cd-mins">--</span>
-              <span class="cd-unit">Mins</span>
+              <span class="cd-unit" data-i18n="unitMins">Mins</span>
             </div>
             <div class="cd-cell">
               <span class="cd-num" id="cd-secs">--</span>
-              <span class="cd-unit">Secs</span>
+              <span class="cd-unit" data-i18n="unitSecs">Secs</span>
             </div>
           </div>
         </div>
 
         <!-- Primary Action Buttons -->
         <div class="hero-cta-row">
-          <a href="#section-venue" class="btn btn-primary">View Location</a>
-          <button id="add-calendar-btn" class="btn btn-outline" type="button">Add to Calendar</button>
+          <a href="#section-venue" class="btn btn-primary" data-i18n="viewLocation">View Location</a>
+          <button id="add-calendar-btn" class="btn btn-outline" type="button" data-i18n="addToCalendar">Add to Calendar</button>
         </div>
       </section>
 
-      <!-- SECTION 2: INTERACTIVE SCHEDULE & DRESS CODE -->
+      <!-- SECTION 2: INTERACTIVE SCHEDULE -->
       <section id="section-schedule" class="invite-card reveal-on-scroll">
         <div class="section-header">
-          <span class="section-eyebrow">Celebration Flow</span>
-          <h3 class="section-title">Day Itinerary</h3>
-          <p class="section-sub">Sunday, 31st January 2027 • 11:00 AM to 5:00 PM</p>
+          <span class="section-eyebrow" data-i18n="scheduleEyebrow">Celebration Flow</span>
+          <h3 class="section-title" data-i18n="scheduleTitle">Day Itinerary</h3>
+          <p class="section-sub" data-i18n="scheduleSub">Sunday, 31st January 2027 • 11:00 AM to 5:00 PM</p>
         </div>
 
         <div id="timeline-list" class="timeline-list">
@@ -229,9 +236,9 @@
       <!-- SECTION 3: VENUE & MAPS -->
       <section id="section-venue" class="invite-card reveal-on-scroll">
         <div class="section-header">
-          <span class="section-eyebrow">Location &amp; Directions</span>
-          <h3 class="section-title" data-bind="venueName">Anand Kimaya Grand</h3>
-          <p class="section-sub" data-bind="venueCity">Greater Noida, Uttar Pradesh</p>
+          <span class="section-eyebrow" data-i18n="venueEyebrow">Location &amp; Directions</span>
+          <h3 class="section-title" data-i18n="venueName">Anand Kimaya Grand</h3>
+          <p class="section-sub" data-i18n="venueCity">Greater Noida, Uttar Pradesh</p>
         </div>
 
         <div class="venue-card-visual">
@@ -241,10 +248,10 @@
               <circle cx="12" cy="10" r="3"/>
             </svg>
           </div>
-          <p class="venue-full-address" data-bind="venueAddress">
+          <p class="venue-full-address" data-i18n="venueAddress">
             Anand Kimaya Grand, Greater Noida, Uttar Pradesh
           </p>
-          <p class="venue-lunch-note">
+          <p class="venue-lunch-note" data-i18n-html="venueLunchNote">
             Celebration from <strong>11:00 AM – 5:00 PM</strong> • Festive Lunch served at <strong>1:00 PM</strong>
           </p>
 
@@ -259,12 +266,12 @@
               <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <polygon points="3 11 22 2 13 21 11 13 3 11"/>
               </svg>
-              Open in Google Maps
+              <span data-i18n="openMaps">Open in Google Maps</span>
             </a>
 
             <div class="venue-secondary-row">
-              <button id="copy-address-btn" class="btn btn-outline" type="button">Copy Address</button>
-              <a id="gcal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              <button id="copy-address-btn" class="btn btn-outline" type="button" data-i18n="copyAddress">Copy Address</button>
+              <a id="gcal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-i18n="googleCalendar">
                 Google Calendar
               </a>
             </div>
@@ -276,9 +283,9 @@
       <footer class="card-footer">
         <p class="footer-monogram" data-bind="monogram">V &amp; A</p>
         <p class="footer-text">
-          With love, <span data-bind="partnerOne">Vimal Sharma</span> &amp; <span data-bind="partnerTwo">Anjali Sharma</span>
+          <span data-i18n="footerLove">With love,</span> <span data-i18n="partnerOne">Vimal Sharma</span> &amp; <span data-i18n="partnerTwo">Anjali Sharma</span>
         </p>
-        <p class="footer-sub" data-bind="dateDisplay">Sunday, 31st January 2027</p>
+        <p class="footer-sub" data-i18n="dateDisplay">Sunday, 31st January 2027</p>
       </footer>
     </main>
   </div>
@@ -289,16 +296,16 @@
     <div class="lightbox-frame">
       <img id="lightbox-img" src="couple.jpg" alt="Vimal Sharma and Anjali Sharma" />
       <p class="lightbox-caption">
-        <span data-bind="partnerOne">Vimal Sharma</span> &amp; <span data-bind="partnerTwo">Anjali Sharma</span>
+        <span data-i18n="partnerOne">Vimal Sharma</span> &amp; <span data-i18n="partnerTwo">Anjali Sharma</span>
       </p>
     </div>
   </div>
 
   <!-- Sticky Mobile Bottom Navigation -->
   <nav class="bottom-nav" aria-label="Quick sections">
-    <a href="#section-invite" class="nav-pill active" data-nav="section-invite">Invite</a>
-    <a href="#section-schedule" class="nav-pill" data-nav="section-schedule">Schedule</a>
-    <a href="#section-venue" class="nav-pill" data-nav="section-venue">Location</a>
+    <a href="#section-invite" class="nav-pill active" data-nav="section-invite" data-i18n="navInvite">Invite</a>
+    <a href="#section-schedule" class="nav-pill" data-nav="section-schedule" data-i18n="navSchedule">Schedule</a>
+    <a href="#section-venue" class="nav-pill" data-nav="section-venue" data-i18n="navLocation">Location</a>
   </nav>
 
   <!-- Toast Notification -->
@@ -307,8 +314,8 @@
   <!-- YouTube Background Music Player (1x1 off-screen, controlled via Music toggle) -->
   <div id="yt-music-player" class="yt-hidden-player" aria-hidden="true"></div>
 
-  <script src="config.js?v=5"></script>
-  <script src="script.js?v=5"></script>
+  <script src="config.js?v=6"></script>
+  <script src="script.js?v=6"></script>
   <script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>

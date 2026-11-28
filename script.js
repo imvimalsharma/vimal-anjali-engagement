@@ -2,6 +2,41 @@
   "use strict";
 
   const cfg = window.INVITE_CONFIG || {};
+  const i18n = window.INVITE_TRANSLATIONS || {};
+  const LANG_KEY = "va_invite_lang";
+  let currentLang = "en";
+  try {
+    const savedLang = localStorage.getItem(LANG_KEY);
+    if (savedLang && i18n[savedLang]) currentLang = savedLang;
+  } catch {}
+
+  function t(key) {
+    return (i18n[currentLang] && i18n[currentLang][key]) || (i18n.en && i18n.en[key]) || cfg[key] || "";
+  }
+
+  function applyLanguage(lang) {
+    if (!i18n[lang]) return;
+    currentLang = lang;
+    try {
+      localStorage.setItem(LANG_KEY, lang);
+    } catch {}
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      const val = t(key);
+      if (val) el.textContent = val;
+    });
+
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-html");
+      const val = t(key);
+      if (val) el.innerHTML = val;
+    });
+
+    setSoundUi(musicPlaying);
+    renderSchedule();
+  }
 
   // ------------------------------------------------------------------------
   // 1. Hydrate Text & Links from INVITE_CONFIG
@@ -151,7 +186,7 @@
     const btn = document.getElementById("sound-toggle-btn");
     const label = document.getElementById("sound-label");
     if (btn) btn.setAttribute("aria-pressed", String(isOn));
-    if (label) label.textContent = isOn ? "Music On" : "Music Off";
+    if (label) label.textContent = isOn ? t("musicOn") : t("musicOff");
   }
 
   function createYouTubePlayer() {
@@ -362,9 +397,10 @@
   // ------------------------------------------------------------------------
   function renderSchedule() {
     const container = document.getElementById("timeline-list");
-    if (!container || !Array.isArray(cfg.schedule)) return;
+    const items = t("schedule");
+    if (!container || !Array.isArray(items)) return;
 
-    container.innerHTML = cfg.schedule
+    container.innerHTML = items
       .map(
         (item) => `
       <article class="timeline-item ${item.highlight ? "is-highlight" : ""}">
@@ -543,12 +579,16 @@
   // ------------------------------------------------------------------------
   document.addEventListener("DOMContentLoaded", () => {
     bindConfigValues();
+    applyLanguage(currentLang);
     initCoverGate();
     initCountdown();
-    renderSchedule();
     initPortraitInteractions();
     initScrollBehaviors();
     createYouTubePlayer();
+
+    const toggleLang = () => applyLanguage(currentLang === "en" ? "hi" : "en");
+    document.getElementById("lang-toggle-btn")?.addEventListener("click", toggleLang);
+    document.getElementById("cover-lang-btn")?.addEventListener("click", toggleLang);
 
     document.getElementById("add-calendar-btn")?.addEventListener("click", downloadIcsFile);
     document.getElementById("copy-address-btn")?.addEventListener("click", () => {
