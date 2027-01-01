@@ -15,53 +15,53 @@ window.INVITE_CONFIG = {
   subtitle: "Joyfully invite you to celebrate the beginning of their forever",
   hashtag: "#VimalAnjali",
 
-  // Couple Portrait (relative path for GitHub Pages)
-  couplePhoto: "couple.jpg",
-  couplePhotoAlt: "Vimal Sharma and Anjali Sharma",
+  // Couple Illustration (relative path for GitHub Pages)
+  couplePhoto: "couple-cartoon.jpg",
+  couplePhotoAlt: "Cartoon illustration of Vimal Sharma and Anjali Sharma",
 
   // Background Music (YouTube Video ID, e.g. "bfam02NlPBQ")
   youtubeVideoId: "bfam02NlPBQ",
 
   // Date & Time (IST +05:30)
   dateDisplay: "Sunday, 31st January 2027",
-  timeRangeDisplay: "11:00 AM – 5:00 PM IST",
+  timeRangeDisplay: "11:00 AM – 4:00 PM IST",
   isoStart: "2027-01-31T11:00:00+05:30",
-  isoEnd: "2027-01-31T17:00:00+05:30",
+  isoEnd: "2027-01-31T16:00:00+05:30",
 
   // Venue Details
-  venueName: "Anand Kimaya Grand",
-  venueAddress: "Anand Kimaya Grand, Greater Noida, Uttar Pradesh",
-  venueCity: "Greater Noida, Uttar Pradesh",
-  mapsUrl: "https://maps.app.goo.gl/fZuj4eYmBbroQ38v7",
+  venueName: "Opal Grand Banquet and Lawn",
+  venueAddress: "Opal Grand Banquet and Lawn",
+  venueCity: "Tap below for Google Maps directions",
+  mapsUrl: "https://maps.app.goo.gl/YeSHrR515eTaLRpaA",
 
-  // Day Flow / Itinerary (11:00 AM – 5:00 PM, Lunch at 1:00 PM)
+  // Day Flow / Itinerary (11:00 AM – 4:00 PM)
   schedule: [
     {
       time: "11:00 AM",
-      title: "Welcome & Gathering",
-      detail: "Warm welcomes, morning refreshments & family greetings.",
-      badge: "Arrival",
+      title: "Welcome & Arrival",
+      detail: "Warm greetings, morning refreshments & family arrivals.",
+      badge: "11 AM",
       highlight: false
     },
     {
-      time: "11:45 AM",
-      title: "Engagement Ceremony",
-      detail: "Blessings, traditional rituals & the exchange of rings.",
-      badge: "Main Ritual",
+      time: "12:00 PM",
+      title: "Ring Ceremony",
+      detail: "Blessings, joyful applause & the exchange of rings.",
+      badge: "12 PM",
       highlight: false
     },
     {
       time: "1:00 PM",
-      title: "Festive Lunch",
+      title: "Lunch",
       detail: "A celebratory afternoon feast with family and friends.",
-      badge: "Lunch at 1 PM",
-      highlight: true
+      badge: "1 PM",
+      highlight: false
     },
     {
-      time: "2:30 PM – 5:00 PM",
-      title: "Celebrations & Photographs",
-      detail: "Music, candid portraits, sweets & warm goodbyes.",
-      badge: "Till 5 PM",
+      time: "2:00 PM",
+      title: "Engagement Ceremony",
+      detail: "Traditional engagement rituals, music & celebrations till 4:00 PM.",
+      badge: "Till 4 PM",
       highlight: false
     }
   ]
@@ -84,11 +84,11 @@ window.INVITE_TRANSLATIONS = {
     dateLabel: "Date",
     dateDisplay: "Sunday, 31st January 2027",
     timeLabel: "Timings",
-    timeRangeDisplay: "11:00 AM – 5:00 PM IST",
+    timeRangeDisplay: "11:00 AM – 4:00 PM IST",
     venueLabel: "Venue",
-    venueName: "Anand Kimaya Grand",
-    venueCity: "Greater Noida, Uttar Pradesh",
-    venueAddress: "Anand Kimaya Grand, Greater Noida, Uttar Pradesh",
+    venueName: "Opal Grand Banquet and Lawn",
+    venueCity: "Tap below for Google Maps directions",
+    venueAddress: "Opal Grand Banquet and Lawn",
     countdownHeading: "Counting Down to the Celebration",
     countdownToday: "The Celebration Is Today!",
     countdownDone: "Happily Engaged Forever",
@@ -101,9 +101,9 @@ window.INVITE_TRANSLATIONS = {
     addToCalendar: "Add to Calendar",
     scheduleEyebrow: "Celebration Flow",
     scheduleTitle: "Day Itinerary",
-    scheduleSub: "Sunday, 31st January 2027 • 11:00 AM to 5:00 PM",
+    scheduleSub: "Sunday, 31st January 2027 • 11:00 AM to 4:00 PM",
     venueEyebrow: "Location & Directions",
-    venueLunchNote: "Celebration from <strong>11:00 AM – 5:00 PM</strong> • Festive Lunch served at <strong>1:00 PM</strong>",
+    venueLunchNote: "Celebration from <strong>11:00 AM – 4:00 PM</strong> • Lunch served at <strong>1:00 PM</strong>",
     openMaps: "Open in Google Maps",
     copyAddress: "Copy Address",
     googleCalendar: "Google Calendar",
@@ -133,11 +133,11 @@ window.INVITE_TRANSLATIONS = {
     dateLabel: "दिनांक",
     dateDisplay: "रविवार, 31 जनवरी 2027",
     timeLabel: "समय",
-    timeRangeDisplay: "प्रातः 11:00 – सायं 5:00 बजे",
+    timeRangeDisplay: "प्रातः 11:00 – सायं 4:00 बजे",
     venueLabel: "स्थान",
-    venueName: "आनंद किमाया ग्रैंड",
-    venueCity: "ग्रेटर नोएडा, उत्तर प्रदेश",
-    venueAddress: "आनंद किमाया ग्रैंड, ग्रेटर नोएडा, उत्तर प्रदेश",
+    venueName: "ओपल ग्रैंड बैंक्वेट एंड लॉन",
+    venueCity: "दिशा-निर्देश के लिए नीचे मैप खोलें",
+    venueAddress: "ओपल ग्रैंड बैंक्वेट एंड लॉन",
     countdownHeading: "शुभ अवसर की उल्टी गिनती",
     countdownToday: "आज शुभ सगाई समारोह है!",
     countdownDone: "सदैव साथ — शुभ सगाई",
@@ -150,9 +150,9 @@ window.INVITE_TRANSLATIONS = {
     addToCalendar: "कैलेंडर में जोड़ें",
     scheduleEyebrow: "कार्यक्रम विवरण",
     scheduleTitle: "समारोह की समय-सारणी",
-    scheduleSub: "रविवार, 31 जनवरी 2027 • प्रातः 11:00 से सायं 5:00 बजे",
+    scheduleSub: "रविवार, 31 जनवरी 2027 • प्रातः 11:00 से सायं 4:00 बजे",
     venueEyebrow: "स्थान एवं दिशा-निर्देश",
-    venueLunchNote: "समारोह: <strong>प्रातः 11:00 – सायं 5:00 बजे</strong> • प्रीतिभोज: <strong>दोपहर 1:00 बजे</strong>",
+    venueLunchNote: "समारोह: <strong>प्रातः 11:00 – सायं 4:00 बजे</strong> • प्रीतिभोज: <strong>दोपहर 1:00 बजे</strong>",
     openMaps: "गूगल मैप्स में खोलें",
     copyAddress: "पता कॉपी करें",
     googleCalendar: "गूगल कैलेंडर",
@@ -167,30 +167,30 @@ window.INVITE_TRANSLATIONS = {
     schedule: [
       {
         time: "प्रातः 11:00 बजे",
-        title: "स्वागत एवं मिलन",
+        title: "आगमन",
         detail: "स्नेहीजनों का हार्दिक स्वागत एवं प्रातःकालीन जलपान।",
-        badge: "आगमन",
+        badge: "स्वागत",
         highlight: false
       },
       {
-        time: "प्रातः 11:45 बजे",
-        title: "सगाई एवं रिंग सेरेमनी",
-        detail: "बड़ों के आशीर्वाद, पारंपरिक रस्में एवं अंगूठी आदान-प्रदान।",
-        badge: "मुख्य रस्म",
+        time: "दोपहर 12:00 बजे",
+        title: "रिंग सेरेमनी",
+        detail: "बड़ों के आशीर्वाद एवं अंगूठी आदान-प्रदान।",
+        badge: "12 बजे",
         highlight: false
       },
       {
         time: "दोपहर 1:00 बजे",
         title: "प्रीतिभोज (लंच)",
-        detail: "परिवार और मित्रों के साथ स्वादिष्ट दोपहर का प्रीतिभोज।",
-        badge: "दोपहर 1 बजे भोजन",
-        highlight: true
+        detail: "परिवार और मित्रों के साथ स्वादिष्ट दोपहर का भोजन।",
+        badge: "1 बजे",
+        highlight: false
       },
       {
-        time: "दोपहर 2:30 – 5:00 बजे",
-        title: "संगीत, छायाचित्र एवं विदाई",
-        detail: "संगीत, पारिवारिक फोटो, मिठाइयाँ एवं मधुर विदाई।",
-        badge: "सायं 5 बजे तक",
+        time: "दोपहर 2:00 बजे",
+        title: "सगाई",
+        detail: "पारंपरिक सगाई की रस्में, संगीत एवं सायं 4 बजे तक उत्सव।",
+        badge: "सायं 4 बजे तक",
         highlight: false
       }
     ]

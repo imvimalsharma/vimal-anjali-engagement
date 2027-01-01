@@ -330,8 +330,30 @@
   }
 
   // ------------------------------------------------------------------------
-  // 5. Cover Gate (Tap Seal to Open)
+  // 5. Language Gate (Step 1) & Outer Card Cover Gate (Step 2)
   // ------------------------------------------------------------------------
+  function initLanguageGate() {
+    const langGate = document.getElementById("lang-gate");
+    const choiceBtns = document.querySelectorAll(".cover-choice-btn");
+    if (!langGate || !choiceBtns.length) return;
+
+    document.body.classList.add("cover-locked");
+
+    choiceBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const lang = btn.getAttribute("data-lang");
+        if (lang) applyLanguage(lang);
+        if (!startYouTubeMusic(false)) {
+          playUnlockChime();
+        }
+        langGate.classList.add("is-opening");
+        setTimeout(() => {
+          langGate.hidden = true;
+        }, 600);
+      });
+    });
+  }
+
   function initCoverGate() {
     const gate = document.getElementById("cover-gate");
     const openBtn = document.getElementById("open-invite-btn");
@@ -342,7 +364,11 @@
     openBtn.addEventListener("click", () => {
       gate.classList.add("is-opening");
       document.body.classList.remove("cover-locked");
-      if (!startYouTubeMusic(false)) {
+      if (!musicPlaying) {
+        if (!startYouTubeMusic(false)) {
+          playUnlockChime();
+        }
+      } else {
         playUnlockChime();
       }
       launchConfettiBurst(55);
@@ -580,6 +606,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     bindConfigValues();
     applyLanguage(currentLang);
+    initLanguageGate();
     initCoverGate();
     initCountdown();
     initPortraitInteractions();
@@ -588,7 +615,6 @@
 
     const toggleLang = () => applyLanguage(currentLang === "en" ? "hi" : "en");
     document.getElementById("lang-toggle-btn")?.addEventListener("click", toggleLang);
-    document.getElementById("cover-lang-btn")?.addEventListener("click", toggleLang);
 
     document.getElementById("add-calendar-btn")?.addEventListener("click", downloadIcsFile);
     document.getElementById("copy-address-btn")?.addEventListener("click", () => {

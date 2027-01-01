@@ -6,18 +6,18 @@ A mobile-first, interactive Engagement Ceremony invitation built with vanilla HT
 - **Couple:** Vimal Sharma & Anjali Sharma
 - **Event:** Engagement Ceremony
 - **Date:** Sunday, 31st January 2027
-- **Timings:** 11:00 AM – 5:00 PM IST (Festive Lunch at 1:00 PM)
-- **Venue:** Anand Kimaya Grand, Greater Noida, Uttar Pradesh ([Google Maps](https://maps.app.goo.gl/fZuj4eYmBbroQ38v7))
+- **Timings:** 11:00 AM – 4:00 PM IST (Lunch at 1:00 PM)
+- **Venue:** Opal Grand Banquet and Lawn ([Google Maps](https://maps.app.goo.gl/YeSHrR515eTaLRpaA))
 
 ## Customize in `config.js`
 Open `config.js` to adjust any text or photo without touching HTML/CSS:
-- `couplePhoto`: Path to the couple portrait (`couple.jpg`).
+- `couplePhoto`: Path to the couple portrait (`couple-cartoon.jpg`).
 - `hostsLine`: Update to include parents' / families' names if desired.
 - `schedule`: Edit timings or descriptions in the day itinerary.
 
 ## Deploy to GitHub Pages
 1. Create a new repository on GitHub (e.g., `vimal-anjali-engagement`).
-2. Push this folder's contents (including `couple.jpg`) to the `main` branch:
+2. Push this folder's contents (including `couple-cartoon.jpg`) to the `main` branch:
    ```bash
    git init
    git add .

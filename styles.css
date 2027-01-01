@@ -65,6 +65,7 @@ body.cover-locked {
 /* ==========================================================================
    Cover Gate (Tap-to-Open Wax Seal)
    ========================================================================== */
+.lang-gate,
 .cover-gate {
   position: fixed;
   inset: 0;
@@ -77,17 +78,46 @@ body.cover-locked {
     linear-gradient(165deg, #5d1727 0%, #3d0f1a 55%, #2b0a12 100%);
   color: #fdf7eb;
   text-align: center;
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.lang-gate {
+  z-index: 55;
+}
+
+.lang-gate.is-opening,
 .cover-gate.is-opening {
   opacity: 0;
   transform: scale(1.05);
   pointer-events: none;
 }
 
+.lang-gate[hidden],
 .cover-gate[hidden] {
   display: none;
+}
+
+.lang-gate-monogram {
+  margin: 4px 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 0.08em;
+}
+
+.lang-gate-title {
+  margin: 0 0 24px;
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #fffaf0;
+}
+
+.lang-gate-title span {
+  font-size: 1.25rem;
+  color: var(--gold-light);
 }
 
 .cover-inner {
@@ -102,20 +132,7 @@ body.cover-locked {
   backdrop-filter: blur(8px);
 }
 
-.cover-lang-btn {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  border: 1px solid rgba(231, 207, 147, 0.45);
-  background: rgba(255, 250, 240, 0.1);
-  color: var(--gold-light);
-  border-radius: var(--radius-pill);
-  padding: 5px 12px;
-  font-family: var(--font-sans);
-  font-size: 0.74rem;
-  font-weight: 600;
-  cursor: pointer;
-}
+
 
 .cover-ornament {
   color: var(--gold-light);
@@ -216,15 +233,39 @@ body.cover-locked {
 
 .seal-tap {
   margin-top: 3px;
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
 }
 
 .cover-hint {
   margin: 22px 0 0;
   font-size: 0.8rem;
   color: rgba(253, 247, 235, 0.72);
+}
+
+.cover-lang-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.cover-choice-btn {
+  min-height: 48px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(231, 207, 147, 0.75);
+  background: linear-gradient(135deg, #f3de9e 0%, #cca042 100%);
+  color: #36131a;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+  transition: transform 0.16s ease, filter 0.2s ease;
+}
+
+.cover-choice-btn:active {
+  transform: scale(0.96);
 }
 
 @keyframes pulseRing {
@@ -299,10 +340,10 @@ body.cover-locked {
 .invite-card {
   position: relative;
   background: var(--bg-card);
-  border: 1px solid var(--border-gold);
+  border: 2px solid rgba(198, 154, 63, 0.55);
   border-radius: var(--radius-lg);
   padding: 24px 20px;
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 7px 0 rgba(198, 154, 63, 0.2), var(--shadow-card);
   overflow: hidden;
 }
 
@@ -310,7 +351,7 @@ body.cover-locked {
   content: "";
   position: absolute;
   inset: 7px;
-  border: 1px solid rgba(198, 154, 63, 0.18);
+  border: 1.5px dashed rgba(198, 154, 63, 0.26);
   border-radius: calc(var(--radius-lg) - 6px);
   pointer-events: none;
 }
