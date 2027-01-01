@@ -122,7 +122,7 @@ window.INVITE_TRANSLATIONS = {
     partnerOne: "विमल शर्मा",
     vimalParentsPrefix: "सुपुत्र",
     vimalParents: "श्री द्वारिका प्रसाद शर्मा एवं श्रीमती हेमलता शर्मा",
-    partnerTwo: "अंजलि शर्मा",
+    partnerTwo: "अंजली शर्मा",
     anjaliParentsPrefix: "सुपुत्री",
     anjaliParents: "श्री अरविंद कुमार शर्मा एवं श्रीमती ममता शर्मा",
     coverKicker: "शुभ सगाई • सगाई निमंत्रण",

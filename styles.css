@@ -52,6 +52,21 @@ body.cover-locked {
   overflow: hidden;
 }
 
+/* Devanagari (Hindi) ligatures break with wide letter-spacing */
+html[lang="hi"] .hosts-line,
+html[lang="hi"] .ribbon-text,
+html[lang="hi"] .ganesh-mantra,
+html[lang="hi"] .section-eyebrow,
+html[lang="hi"] .fact-label,
+html[lang="hi"] .cd-unit,
+html[lang="hi"] .timeline-time,
+html[lang="hi"] .timeline-badge,
+html[lang="hi"] .countdown-title,
+html[lang="hi"] .parents-names {
+  letter-spacing: 0 !important;
+  text-transform: none;
+}
+
 /* Particle Canvas */
 #celebration-canvas {
   position: fixed;
