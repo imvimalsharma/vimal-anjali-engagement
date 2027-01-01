@@ -173,13 +173,10 @@
   }
 
   // ------------------------------------------------------------------------
-  // 4. YouTube Background Song + Web Audio Chime Fallback
+  // 4. Background MP3 Song (Default Play) + Subtle Chime
   // ------------------------------------------------------------------------
   let audioCtx = null;
   let musicPlaying = false;
-  let melodyTimer = null;
-  let ytPlayer = null;
-  let ytReady = false;
   let pendingPlay = true;
 
   function setSoundUi(isOn) {
@@ -189,66 +186,67 @@
     if (label) label.textContent = isOn ? t("musicOn") : t("musicOff");
   }
 
-  function createYouTubePlayer() {
-    if (ytPlayer || !cfg.youtubeVideoId || !window.YT || !window.YT.Player) return;
-    ytPlayer = new window.YT.Player("yt-music-player", {
-      height: "1",
-      width: "1",
-      videoId: cfg.youtubeVideoId,
-      playerVars: {
-        autoplay: 1,
-        controls: 0,
-        loop: 1,
-        playlist: cfg.youtubeVideoId,
-        playsinline: 1,
-        rel: 0
-      },
-      events: {
-        onReady: () => {
-          ytReady = true;
-          startYouTubeMusic(false);
-        },
-        onStateChange: (e) => {
-          if (e.data === window.YT.PlayerState.PLAYING) {
+  function getBgAudio() {
+    return document.getElementById("bg-audio");
+  }
+
+  function startBackgroundMusic(showNotice = false) {
+    const audioEl = getBgAudio();
+    if (!audioEl) return false;
+    try {
+      audioEl.volume = 0.75;
+      const playPromise = audioEl.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
             musicPlaying = true;
+            pendingPlay = false;
             setSoundUi(true);
-          } else if (e.data === window.YT.PlayerState.PAUSED) {
+            if (showNotice) showToast("Playing engagement song");
+          })
+          .catch(() => {
+            // Browser blocked autoplay before user gesture; will start on first tap
+            pendingPlay = true;
             musicPlaying = false;
             setSoundUi(false);
-          }
-        }
-      }
-    });
-  }
-
-  window.onYouTubeIframeAPIReady = createYouTubePlayer;
-
-  // Unmute & play on the very first user tap anywhere if browser blocked autoplay
-  function unlockMusicOnFirstGesture() {
-    if (pendingPlay && ytReady && ytPlayer) {
-      startYouTubeMusic(false);
-    }
-  }
-  document.addEventListener("pointerdown", unlockMusicOnFirstGesture, { once: true, passive: true });
-
-  function startYouTubeMusic(showNotice = true) {
-    if (cfg.youtubeVideoId && ytReady && ytPlayer && typeof ytPlayer.playVideo === "function") {
-      try {
-        ytPlayer.unMute();
-        ytPlayer.setVolume(70);
-        ytPlayer.playVideo();
+          });
+      } else {
         musicPlaying = true;
+        pendingPlay = false;
         setSoundUi(true);
-        if (showNotice) showToast("Playing engagement song");
-        return true;
-      } catch {
-        return false;
       }
+      return true;
+    } catch {
+      return false;
     }
-    if (cfg.youtubeVideoId) {
-      pendingPlay = true;
-    }
-    return false;
+  }
+
+  function initBackgroundAudio() {
+    const audioEl = getBgAudio();
+    if (!audioEl) return;
+    if (cfg.audioSrc) audioEl.src = cfg.audioSrc;
+
+    audioEl.addEventListener("play", () => {
+      musicPlaying = true;
+      pendingPlay = false;
+      setSoundUi(true);
+    });
+    audioEl.addEventListener("pause", () => {
+      musicPlaying = false;
+      setSoundUi(false);
+    });
+
+    // Attempt default play immediately; if blocked, start on very first gesture
+    startBackgroundMusic(false);
+    document.addEventListener(
+      "pointerdown",
+      () => {
+        if (pendingPlay && !musicPlaying) {
+          startBackgroundMusic(false);
+        }
+      },
+      { once: true, passive: true }
+    );
   }
 
   function ensureAudioCtx() {
@@ -289,48 +287,21 @@
   }
 
   function toggleAmbientMusic() {
-    if (ytReady && ytPlayer && typeof ytPlayer.playVideo === "function") {
-      if (musicPlaying) {
-        ytPlayer.pauseVideo();
-        musicPlaying = false;
-        setSoundUi(false);
-        showToast("Music paused");
-      } else {
-        startYouTubeMusic(true);
-      }
-      return;
-    }
-
+    const audioEl = getBgAudio();
+    if (!audioEl) return;
     if (musicPlaying) {
+      pendingPlay = false;
+      audioEl.pause();
       musicPlaying = false;
-      clearInterval(melodyTimer);
       setSoundUi(false);
       showToast("Music paused");
-      return;
+    } else {
+      startBackgroundMusic(true);
     }
-
-    if (cfg.youtubeVideoId) {
-      createYouTubePlayer();
-      pendingPlay = true;
-    }
-
-    ensureAudioCtx();
-    musicPlaying = true;
-    setSoundUi(true);
-    const scale = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25];
-    let step = 0;
-    playNote(scale[0], 1.8, 0.028);
-    melodyTimer = setInterval(() => {
-      if (!musicPlaying || (ytReady && ytPlayer)) return;
-      const freq = scale[(step * 2 + (step % 3)) % scale.length];
-      playNote(freq, 2.0, 0.025);
-      step++;
-    }, 1150);
-    showToast(cfg.youtubeVideoId ? "Starting music..." : "Playing soft celebratory chimes");
   }
 
   // ------------------------------------------------------------------------
-  // 5. Language Gate (Step 1) & Outer Card Cover Gate (Step 2)
+  // 5. Language Gate (Opens Directly Into Invitation)
   // ------------------------------------------------------------------------
   function initLanguageGate() {
     const langGate = document.getElementById("lang-gate");
@@ -343,38 +314,14 @@
       btn.addEventListener("click", () => {
         const lang = btn.getAttribute("data-lang");
         if (lang) applyLanguage(lang);
-        if (!startYouTubeMusic(false)) {
-          playUnlockChime();
-        }
+        if (!musicPlaying) startBackgroundMusic(false);
         langGate.classList.add("is-opening");
+        document.body.classList.remove("cover-locked");
+        launchConfettiBurst(55);
         setTimeout(() => {
           langGate.hidden = true;
         }, 600);
       });
-    });
-  }
-
-  function initCoverGate() {
-    const gate = document.getElementById("cover-gate");
-    const openBtn = document.getElementById("open-invite-btn");
-    if (!gate || !openBtn) return;
-
-    document.body.classList.add("cover-locked");
-
-    openBtn.addEventListener("click", () => {
-      gate.classList.add("is-opening");
-      document.body.classList.remove("cover-locked");
-      if (!musicPlaying) {
-        if (!startYouTubeMusic(false)) {
-          playUnlockChime();
-        }
-      } else {
-        playUnlockChime();
-      }
-      launchConfettiBurst(55);
-      setTimeout(() => {
-        gate.hidden = true;
-      }, 700);
     });
   }
 
@@ -607,11 +554,10 @@
     bindConfigValues();
     applyLanguage(currentLang);
     initLanguageGate();
-    initCoverGate();
     initCountdown();
     initPortraitInteractions();
     initScrollBehaviors();
-    createYouTubePlayer();
+    initBackgroundAudio();
 
     const toggleLang = () => applyLanguage(currentLang === "en" ? "hi" : "en");
     document.getElementById("lang-toggle-btn")?.addEventListener("click", toggleLang);

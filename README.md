@@ -7,7 +7,7 @@ A mobile-first, interactive Engagement Ceremony invitation built with vanilla HT
 - **Event:** Engagement Ceremony
 - **Date:** Sunday, 31st January 2027
 - **Timings:** 11:00 AM – 4:00 PM IST (Lunch at 1:00 PM)
-- **Venue:** Opal Grand Banquet and Lawn ([Google Maps](https://maps.app.goo.gl/YeSHrR515eTaLRpaA))
+- **Venue:** Opal Grand Banquet and Lawn, Besides Grand Heritage Resort, R-4, near Delta - I Metro Station, Nawada, Greater Noida, Uttar Pradesh 201310 ([Google Maps](https://maps.app.goo.gl/YeSHrR515eTaLRpaA))
 
 ## Customize in `config.js`
 Open `config.js` to adjust any text or photo without touching HTML/CSS:

@@ -7,7 +7,7 @@
   <title>Vimal &amp; Anjali — Engagement Invitation | 31 Jan 2027</title>
   <meta
     name="description"
-    content="You are warmly invited to the Engagement Ceremony of Vimal Sharma &amp; Anjali Sharma on Sunday, 31st January 2027 (11:00 AM – 4:00 PM) at Opal Grand Banquet and Lawn."
+    content="You are warmly invited to the Engagement Ceremony of Vimal Sharma &amp; Anjali Sharma on Sunday, 31st January 2027 (11:00 AM – 4:00 PM) at Opal Grand Banquet and Lawn, Greater Noida."
   />
 
   <!-- Open Graph / WhatsApp Link Preview -->
@@ -15,7 +15,7 @@
   <meta property="og:title" content="Vimal Sharma &amp; Anjali Sharma — Engagement Invitation" />
   <meta
     property="og:description"
-    content="Sunday, 31st January 2027 • 11:00 AM – 4:00 PM (Lunch at 1:00 PM) • Opal Grand Banquet and Lawn"
+    content="Sunday, 31st January 2027 • 11:00 AM – 4:00 PM (Lunch at 1:00 PM) • Opal Grand Banquet and Lawn, Greater Noida"
   />
   <meta property="og:image" content="couple-cartoon.jpg" />
 
@@ -27,7 +27,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=27" />
 </head>
 <body>
   <!-- Particle Canvas for Gold Dust / Celebration Confetti -->
@@ -36,54 +36,21 @@
   <!-- Step 1: First-Screen Language Selection -->
   <div id="lang-gate" class="lang-gate" role="dialog" aria-modal="true" aria-label="Choose Language">
     <div class="cover-inner lang-inner">
-      <div class="cover-ornament" aria-hidden="true">
-        <svg viewBox="0 0 120 40" class="lotus-svg">
-          <path d="M60 4 C66 15, 72 22, 60 34 C48 22, 54 15, 60 4 Z" fill="currentColor" opacity="0.9"/>
-          <path d="M60 32 C46 28, 34 20, 32 10 C44 14, 52 22, 60 32 Z" fill="currentColor" opacity="0.65"/>
-          <path d="M60 32 C74 28, 86 20, 88 10 C76 14, 68 22, 60 32 Z" fill="currentColor" opacity="0.65"/>
-          <path d="M60 34 C40 34, 22 28, 12 20 C26 22, 42 26, 60 34 Z" fill="currentColor" opacity="0.4"/>
-          <path d="M60 34 C80 34, 98 28, 108 20 C94 22, 78 26, 60 34 Z" fill="currentColor" opacity="0.4"/>
-        </svg>
+      <div class="ganesh-front-wrap">
+        <img
+          src="ganesh.jpg"
+          alt="Lord Ganesha"
+          class="ganesh-front-emblem"
+          loading="eager"
+        />
       </div>
+      <p class="ganesh-front-mantra">|| Shree Ganeshay Namah ||</p>
       <p class="lang-gate-monogram" data-bind="monogram">V &amp; A</p>
       <h1 class="lang-gate-title">Choose Your Language<br /><span>अपनी भाषा चुनें</span></h1>
       <div class="cover-lang-choice">
         <button id="pick-en-btn" class="cover-choice-btn" type="button" data-lang="en">English</button>
         <button id="pick-hi-btn" class="cover-choice-btn" type="button" data-lang="hi">हिन्दी</button>
       </div>
-    </div>
-  </div>
-
-  <!-- Step 2: Outer Card (Wax Seal Cover Gate) -->
-  <div id="cover-gate" class="cover-gate" role="dialog" aria-modal="true" aria-label="Engagement Invitation Cover">
-    <div class="cover-inner">
-      <div class="cover-ornament" aria-hidden="true">
-        <svg viewBox="0 0 120 40" class="lotus-svg">
-          <path d="M60 4 C66 15, 72 22, 60 34 C48 22, 54 15, 60 4 Z" fill="currentColor" opacity="0.9"/>
-          <path d="M60 32 C46 28, 34 20, 32 10 C44 14, 52 22, 60 32 Z" fill="currentColor" opacity="0.65"/>
-          <path d="M60 32 C74 28, 86 20, 88 10 C76 14, 68 22, 60 32 Z" fill="currentColor" opacity="0.65"/>
-          <path d="M60 34 C40 34, 22 28, 12 20 C26 22, 42 26, 60 34 Z" fill="currentColor" opacity="0.4"/>
-          <path d="M60 34 C80 34, 98 28, 108 20 C94 22, 78 26, 60 34 Z" fill="currentColor" opacity="0.4"/>
-        </svg>
-      </div>
-
-      <p class="cover-kicker" data-i18n="coverKicker">Shubh Sagai • Engagement Invite</p>
-      <h1 class="cover-names">
-        <span data-i18n="partnerOne">Vimal Sharma</span>
-        <span class="amp">&amp;</span>
-        <span data-i18n="partnerTwo">Anjali Sharma</span>
-      </h1>
-      <p class="cover-date" data-i18n="dateDisplay">Sunday, 31st January 2027</p>
-
-      <button id="open-invite-btn" class="wax-seal-btn" type="button" aria-label="Tap seal to open invitation">
-        <span class="seal-ring seal-ring-outer" aria-hidden="true"></span>
-        <span class="seal-core">
-          <span class="seal-monogram" data-bind="monogram">V &amp; A</span>
-          <span class="seal-tap" data-i18n="sealTap">TAP TO OPEN</span>
-        </span>
-      </button>
-
-      <p class="cover-hint" data-i18n="coverHint">Tap the golden seal to reveal your invitation</p>
     </div>
   </div>
 
@@ -130,12 +97,20 @@
           </svg>
         </div>
 
-        <div class="rings-crest" aria-hidden="true">
-          <svg viewBox="0 0 84 44" class="rings-svg">
-            <circle cx="32" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="2.2"/>
-            <circle cx="52" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="2.2"/>
-            <path d="M42 6 L45.5 11 L42 15 L38.5 11 Z" fill="currentColor"/>
-          </svg>
+        <div class="ganesh-header">
+          <img
+            src="ganesh.jpg"
+            alt="Lord Ganesha"
+            class="ganesh-emblem"
+            loading="eager"
+          />
+          <p class="ganesh-mantra" data-i18n="ganeshMantra">|| Shree Ganeshaya Namah ||</p>
+        </div>
+
+        <div class="event-ribbon">
+          <span class="ribbon-line"></span>
+          <span class="ribbon-text" data-i18n="eventTitle">Engagement Ceremony Invitation</span>
+          <span class="ribbon-line"></span>
         </div>
 
         <p class="hosts-line" data-i18n="hostsLine">Together with their families</p>
@@ -154,12 +129,6 @@
             <span class="parents-prefix" data-i18n="anjaliParentsPrefix">Daughter of</span>
             <strong class="parents-names" data-i18n="anjaliParents">Mr. Arvind Kumar Sharma &amp; Mrs. Mamta Sharma</strong>
           </p>
-        </div>
-
-        <div class="event-ribbon">
-          <span class="ribbon-line"></span>
-          <span class="ribbon-text" data-i18n="eventTitle">Engagement Ceremony</span>
-          <span class="ribbon-line"></span>
         </div>
 
         <!-- Couple Portrait in Royal Arch Frame -->
@@ -203,7 +172,7 @@
           <div class="fact-divider" aria-hidden="true"></div>
           <div class="fact-item">
             <span class="fact-label" data-i18n="venueLabel">Venue</span>
-            <strong class="fact-value" data-i18n="venueAddress">Opal Grand Banquet and Lawn</strong>
+            <strong class="fact-value" data-i18n="venueName">Opal Grand Banquet and Lawn, Greater Noida</strong>
           </div>
         </div>
 
@@ -254,8 +223,8 @@
       <section id="section-venue" class="invite-card reveal-on-scroll">
         <div class="section-header">
           <span class="section-eyebrow" data-i18n="venueEyebrow">Location &amp; Directions</span>
-          <h3 class="section-title" data-i18n="venueName">Opal Grand Banquet and Lawn</h3>
-          <p class="section-sub" data-i18n="venueCity">Tap below for Google Maps directions</p>
+          <h3 class="section-title" data-i18n="venueName">Opal Grand Banquet and Lawn, Greater Noida</h3>
+          <p class="section-sub" data-i18n="venueCity">Greater Noida, Uttar Pradesh</p>
         </div>
 
         <div class="venue-card-visual">
@@ -266,10 +235,7 @@
             </svg>
           </div>
           <p class="venue-full-address" data-i18n="venueAddress">
-            Opal Grand Banquet and Lawn
-          </p>
-          <p class="venue-lunch-note" data-i18n-html="venueLunchNote">
-            Celebration from <strong>11:00 AM – 4:00 PM</strong> • Festive Lunch served at <strong>1:00 PM</strong>
+            Opal Grand Banquet and Lawn, Besides Grand Heritage Resort, R-4, near Delta - I Metro Station, Nawada, Greater Noida, Uttar Pradesh 201310
           </p>
 
           <div class="venue-actions">
@@ -328,11 +294,10 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <!-- YouTube Background Music Player (1x1 off-screen, controlled via Music toggle) -->
-  <div id="yt-music-player" class="yt-hidden-player" aria-hidden="true"></div>
+  <!-- Background Engagement Song -->
+  <audio id="bg-audio" src="song.mp3?v=2" preload="auto" loop playsinline></audio>
 
-  <script src="config.js?v=14"></script>
-  <script src="script.js?v=14"></script>
-  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="config.js?v=27"></script>
+  <script src="script.js?v=27"></script>
 </body>
 </html>

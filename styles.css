@@ -232,10 +232,13 @@ body.cover-locked {
 }
 
 .seal-tap {
-  margin-top: 3px;
-  font-size: 0.6rem;
+  padding: 0 12px;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  line-height: 1.25;
+  letter-spacing: 0.1em;
+  text-align: center;
 }
 
 .cover-hint {
@@ -378,16 +381,57 @@ body.cover-locked {
   display: block;
 }
 
-.rings-crest {
-  width: 72px;
-  margin: 0 auto 8px;
-  color: var(--gold);
+.ganesh-front-wrap {
+  width: 134px;
+  height: 134px;
+  margin: 0 auto 12px;
+  padding: 5px;
+  border-radius: 50%;
+  border: 2px solid rgba(231, 207, 147, 0.72);
+  background: #fffdf9;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
 }
 
-.rings-svg {
+.ganesh-front-emblem {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
   display: block;
+}
+
+.ganesh-front-mantra {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--gold-light);
+}
+
+.ganesh-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: -8px auto 10px;
+}
+
+.ganesh-emblem {
+  width: 152px;
+  height: 152px;
+  object-fit: cover;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+  display: block;
+}
+
+.ganesh-mantra {
+  margin: 2px 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--maroon);
 }
 
 .hosts-line {
@@ -457,24 +501,24 @@ body.cover-locked {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  margin: 16px auto 10px;
-  max-width: 300px;
+  margin: 4px auto 14px;
+  max-width: 340px;
 }
 
 .ribbon-line {
   flex: 1;
-  height: 1px;
+  height: 1.5px;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
 .ribbon-text {
   font-family: var(--font-display);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-size: clamp(0.8rem, 3.6vw, 0.96rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--maroon);
-  white-space: nowrap;
+  text-align: center;
 }
 
 /* Couple Portrait in Royal Arch Frame */
@@ -823,16 +867,10 @@ body.cover-locked {
 }
 
 .venue-full-address {
-  margin: 0 0 6px;
+  margin: 0 0 16px;
   font-weight: 600;
   font-size: 0.96rem;
   color: var(--ink-primary);
-}
-
-.venue-lunch-note {
-  margin: 0 0 16px;
-  font-size: 0.83rem;
-  color: var(--ink-muted);
 }
 
 .venue-actions {
@@ -993,18 +1031,6 @@ body.cover-locked {
 .reveal-on-scroll.is-visible {
   opacity: 1;
   transform: translateY(0);
-}
-
-/* Hidden YouTube Music Player */
-.yt-hidden-player {
-  position: fixed;
-  width: 1px;
-  height: 1px;
-  bottom: 0;
-  right: 0;
-  opacity: 0.01;
-  pointer-events: none;
-  overflow: hidden;
 }
 
 /* Desktop polish */

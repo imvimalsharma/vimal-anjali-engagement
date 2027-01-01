@@ -11,7 +11,7 @@ window.INVITE_CONFIG = {
   anjaliParents: "Mr. Arvind Kumar Sharma & Mrs. Mamta Sharma",
   monogram: "V & A",
   hostsLine: "Together with their families",
-  eventTitle: "Engagement Ceremony",
+  eventTitle: "Engagement Ceremony Invitation",
   subtitle: "Joyfully invite you to celebrate the beginning of their forever",
   hashtag: "#VimalAnjali",
 
@@ -19,8 +19,8 @@ window.INVITE_CONFIG = {
   couplePhoto: "couple-cartoon.jpg",
   couplePhotoAlt: "Cartoon illustration of Vimal Sharma and Anjali Sharma",
 
-  // Background Music (YouTube Video ID, e.g. "bfam02NlPBQ")
-  youtubeVideoId: "bfam02NlPBQ",
+  // Background Music (MP3 file relative path)
+  audioSrc: "song.mp3?v=2",
 
   // Date & Time (IST +05:30)
   dateDisplay: "Sunday, 31st January 2027",
@@ -29,9 +29,9 @@ window.INVITE_CONFIG = {
   isoEnd: "2027-01-31T16:00:00+05:30",
 
   // Venue Details
-  venueName: "Opal Grand Banquet and Lawn",
-  venueAddress: "Opal Grand Banquet and Lawn",
-  venueCity: "Tap below for Google Maps directions",
+  venueName: "Opal Grand Banquet and Lawn, Greater Noida",
+  venueAddress: "Opal Grand Banquet and Lawn, Besides Grand Heritage Resort, R-4, near Delta - I Metro Station, Nawada, Greater Noida, Uttar Pradesh 201310",
+  venueCity: "Greater Noida, Uttar Pradesh",
   mapsUrl: "https://maps.app.goo.gl/YeSHrR515eTaLRpaA",
 
   // Day Flow / Itinerary (11:00 AM – 4:00 PM)
@@ -78,17 +78,18 @@ window.INVITE_TRANSLATIONS = {
     coverKicker: "Shubh Sagai • Engagement Invite",
     sealTap: "TAP TO OPEN",
     coverHint: "Tap the golden seal to reveal your invitation",
+    ganeshMantra: "|| Shree Ganeshaya Namah ||",
     hostsLine: "Together with their families",
-    eventTitle: "Engagement Ceremony",
+    eventTitle: "Engagement Ceremony Invitation",
     subtitle: "Joyfully invite you to celebrate the beginning of their forever",
     dateLabel: "Date",
     dateDisplay: "Sunday, 31st January 2027",
     timeLabel: "Timings",
     timeRangeDisplay: "11:00 AM – 4:00 PM IST",
     venueLabel: "Venue",
-    venueName: "Opal Grand Banquet and Lawn",
-    venueCity: "Tap below for Google Maps directions",
-    venueAddress: "Opal Grand Banquet and Lawn",
+    venueName: "Opal Grand Banquet and Lawn, Greater Noida",
+    venueCity: "Greater Noida, Uttar Pradesh",
+    venueAddress: "Opal Grand Banquet and Lawn, Besides Grand Heritage Resort, R-4, near Delta - I Metro Station, Nawada, Greater Noida, Uttar Pradesh 201310",
     countdownHeading: "Counting Down to the Celebration",
     countdownToday: "The Celebration Is Today!",
     countdownDone: "Happily Engaged Forever",
@@ -127,17 +128,18 @@ window.INVITE_TRANSLATIONS = {
     coverKicker: "शुभ सगाई • सगाई निमंत्रण",
     sealTap: "खोलने हेतु टैप करें",
     coverHint: "निमंत्रण देखने के लिए सुनहरी मुहर पर टैप करें",
+    ganeshMantra: "|| श्री गणेशाय नमः ||",
     hostsLine: "दोनों परिवारों के स्नेह एवं आशीर्वाद सहित",
-    eventTitle: "सगाई समारोह",
+    eventTitle: "सगाई समारोह निमंत्रण",
     subtitle: "हमारे जीवन की नई शुरुआत का जश्न मनाने के लिए आपका हार्दिक स्वागत है",
     dateLabel: "दिनांक",
     dateDisplay: "रविवार, 31 जनवरी 2027",
     timeLabel: "समय",
     timeRangeDisplay: "प्रातः 11:00 – सायं 4:00 बजे",
     venueLabel: "स्थान",
-    venueName: "ओपल ग्रैंड बैंक्वेट एंड लॉन",
-    venueCity: "दिशा-निर्देश के लिए नीचे मैप खोलें",
-    venueAddress: "ओपल ग्रैंड बैंक्वेट एंड लॉन",
+    venueName: "ओपल ग्रैंड बैंक्वेट एंड लॉन, ग्रेटर नोएडा",
+    venueCity: "ग्रेटर नोएडा, उत्तर प्रदेश",
+    venueAddress: "ओपल ग्रैंड बैंक्वेट एंड लॉन, ग्रैंड हेरिटेज रिज़ॉर्ट के पास, R-4, डेल्टा - I मेट्रो स्टेशन के पास, नवादा, ग्रेटर नोएडा, उत्तर प्रदेश 201310",
     countdownHeading: "शुभ अवसर की उल्टी गिनती",
     countdownToday: "आज शुभ सगाई समारोह है!",
     countdownDone: "सदैव साथ — शुभ सगाई",
